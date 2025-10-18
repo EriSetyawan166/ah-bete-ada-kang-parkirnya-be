@@ -19,6 +19,14 @@ async function bootstrap() {
     }),
   });
 
+  // Enable CORS
+  app.enableCors({
+    origin: ['http://localhost:5173', 'http://localhost:3000'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true,
+  });
+
   app.useGlobalPipes(new ValidationPipe());
   app.use(cookieParser());
 
@@ -42,7 +50,7 @@ async function bootstrap() {
 
   SwaggerModule.setup('api', app, apiDocumentFactory);
 
-  app.use(helmet());
+  // app.use(helmet());
 
   app.useGlobalInterceptors(new TransformInterceptor());
 

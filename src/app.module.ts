@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
 import DBConfig from './mikro-orm.config';
+import { AuthModule } from './auth/auth.module';
+import { UserModule } from './user/user.module';
 
 @Module({
   imports: [
@@ -9,9 +11,9 @@ import DBConfig from './mikro-orm.config';
       envFilePath: ['.env'],
       isGlobal: true,
     }),
-    // MikroOrmModule.forRoot(DBConfig),
+    MikroOrmModule.forRoot(DBConfig),
+    AuthModule,
+    UserModule,
   ],
-  controllers: [],
-  providers: [],
 })
 export class AppModule {}
